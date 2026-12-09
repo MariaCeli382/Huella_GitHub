@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huella | Rescates y adopciones</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header><div class="barra"><strong class="marca">Huella</strong><span>Rescates y adopciones</span></div></header>
+  <main id="contenido">
+    <h1>Seguimiento de rescates</h1>
+    <p class="intro">Consulta la urgencia de cada caso y agrega fichas de prueba. Los cambios duran hasta que recargues la página.</p>
+    <section class="panel" aria-labelledby="nuevo">
+      <h2 id="nuevo">Nueva ficha</h2>
+      <form id="ficha">
+        <div class="campos">
+          <label for="nombre">Nombre del animal
+            <input class="campo" id="nombre" name="nombre" required maxlength="45" pattern=".*\S.*" placeholder="Ej. Nube">
+          </label>
+          <label for="especie">Especie
+            <select class="campo" id="especie" name="especie"><option>Canino</option><option>Felino</option><option>Otra especie</option></select>
+          </label>
+          <label for="urgencia">Urgencia
+            <select class="campo" id="urgencia" name="urgencia"><option>Media</option><option>Alta</option><option>Baja</option></select>
+          </label>
+        </div>
+        <div class="acciones">
+          <button class="btn btn--primario" type="submit">Agregar ficha</button>
+          <a class="btn btn--secundario" href="#casos">Ver fichas</a>
+          <button class="btn btn--peligro" type="reset">Descartar borrador</button>
+        </div>
+        <div id="aviso" role="status"></div>
+      </form>
+    </section>
+    <section aria-labelledby="casos">
+      <h2 id="casos" tabindex="-1">Fichas de animales</h2>
+      <div class="rejilla" id="lista">
+        <article class="tarjeta"><span class="etiqueta etiqueta--alta">Urgencia alta</span><h3>Luna</h3><p>Canino · Rescate pendiente</p></article>
+        <article class="tarjeta"><span class="etiqueta etiqueta--media">Urgencia media</span><h3>Milo</h3><p>Felino · En seguimiento</p></article>
+        <article class="tarjeta"><span class="etiqueta etiqueta--baja">Urgencia baja</span><h3>Canela</h3><p>Canino · En adopción</p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

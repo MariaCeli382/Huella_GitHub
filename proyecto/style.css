@@ -1,0 +1,61 @@
+/* 1. Variables semánticas y modelo de cajas */
+:root {
+  --primario: #155649;
+  --secundario: #344660;
+  --exito: #21613d;
+  --error: #932c37;
+  --advertencia: #754900;
+  --tinta: #202e30;
+  --muted: #465b56;
+  --fondo: #f3f5ef;
+  --papel: #fff;
+  --borde: #788781;
+  --foco: #1759a3;
+  --radio: .85rem;
+  --sombra: 0 4px 15px rgb(28 51 42 / 8%);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); line-height: 1.55; }
+main, .barra { width: min(70rem, 92%); margin-inline: auto; }
+header { background: var(--primario); color: white; }
+.barra { display: flex; align-items: center; justify-content: space-between; padding-block: .95rem; gap: 1rem; }
+.marca { font: bold 1.65rem Georgia, serif; }
+main { padding-block: 1.5rem 3rem; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.18; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); margin: .25rem 0; }
+h2 { font-size: 1.65rem; margin: 0 0 1rem; }
+h3 { font-size: 1.6rem; margin: .6rem 0 .3rem; }
+.intro { color: var(--muted); margin: .5rem 0 1.6rem; }
+.panel, .tarjeta { background: var(--papel); border-radius: var(--radio); box-shadow: var(--sombra); border: 1px solid #d2dbd3; }
+.panel { padding: 1.35rem; margin-bottom: 1.6rem; }
+.campos, .rejilla { display: grid; gap: 1rem; }
+.campos { grid-template-columns: 2fr 1fr 1fr; }
+label { font-size: .92rem; font-weight: 650; display: grid; gap: .3rem; }
+/* 2. Controles y acciones compartidas */
+.campo { width: 100%; min-height: 2.8rem; border: 1px solid var(--borde); border-radius: .45rem; padding: .6rem .8rem; background: white; color: var(--tinta); font: inherit; }
+:is(input, select).campo:focus { border-color: var(--foco); box-shadow: 0 0 0 2px #d8e9fa; }
+:where(a, button, input, select):focus { outline: 3px solid var(--foco); outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.8rem; padding: .55rem 1rem; border: 1px solid transparent; border-radius: .45rem; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
+.btn--primario { background: var(--primario); color: white; }
+.btn--secundario { background: white; color: var(--secundario); border-color: currentColor; }
+.btn--peligro { background: var(--error); color: white; }
+.btn:hover { filter: brightness(.9); }
+.btn:focus { outline: 3px solid var(--foco); outline-offset: 3px; }
+/* 3. Fichas y niveles de urgencia */
+.rejilla { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.tarjeta { padding: 1.15rem; overflow-wrap: anywhere; }
+.tarjeta > p { color: var(--muted); margin: 0; }
+.etiqueta { display: inline-block; font-weight: 700; font-size: .84rem; padding: .15rem .65rem; border-radius: 2rem; }
+.etiqueta--alta { color: var(--error); background: #fbe6e7; }
+.etiqueta--media { color: var(--advertencia); background: #fff0c9; }
+.etiqueta--baja { color: var(--exito); background: #def0e3; }
+#aviso:not(:empty) { margin-top: .8rem; font-weight: 600; }
+.salto { position: absolute; left: .5rem; top: -8rem; background: white; color: var(--primario); padding: .5rem; }
+.salto:focus { top: .5rem; }
+@media (max-width: 44rem) {
+  .campos { grid-template-columns: 1fr; }
+  .barra { flex-wrap: wrap; }
+  .acciones > .btn { flex: 1 1 10rem; }
+}
